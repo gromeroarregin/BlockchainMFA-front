@@ -5,10 +5,13 @@ import { AppComponent } from './app.component';
 
 import { provideKeycloak } from 'keycloak-angular';
 
+import { TopBarComponent } from './top-bar/top-bar.component';
+
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    TopBarComponent
   ],
   imports: [
     BrowserModule

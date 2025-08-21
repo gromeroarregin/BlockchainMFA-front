@@ -1,0 +1,24 @@
+<div>
+  <a routerLink="/cart" class="button fancy-button"><em class="material-icons">shopping_cart</em>Checkout</a>
+</div>
+
+<div>
+  <button class="button fancy-button" 
+  *ngIf="!(authenticated)"
+  (click)="login()">
+    Log in</button>
+</div>
+
+<div>
+  <button class="button fancy-button" 
+  *ngIf="(authenticated)"
+  (click)="logout()">
+    Log out</button>
+</div>
+
+
+<!-- 
+Copyright Google LLC. All Rights Reserved.
+Use of this source code is governed by an MIT-style license that
+can be found in the LICENSE file at https://angular.io/license
+-->
