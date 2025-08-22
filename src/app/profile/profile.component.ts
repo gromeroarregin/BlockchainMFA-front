@@ -15,9 +15,9 @@ export class ProfileComponent implements OnInit{
   user: User | undefined;
 
   async ngOnInit() {
-    console.log("before");
-    console.log(this.user);
-    if (this.keycloak?.authenticated){
+    //console.log("before");
+    //console.log(this.user);
+    //if (this.keycloak?.authenticated){
       const profile = await this.keycloak.loadUserProfile();
       this.user = {
         name: `${profile?.firstName} ${profile.lastName}`,
@@ -26,10 +26,10 @@ export class ProfileComponent implements OnInit{
       };
       console.log("after");
       console.log(this.user);
-    }
-    else{
-      console.log("No entra al If")
-    }
+    //}
+    //else{
+    //  console.log("No entra al If")
+    //}
   }
 
 }
