@@ -1,0 +1,20 @@
+<div class="section" *ngIf="(this.keycloak?.authenticated)">
+  <header>
+    <h1>Welcome, {{ user?.name }}</h1>
+  </header>
+
+  <main>
+    <section class="profile-card">
+      <h2>Profile Details</h2>
+      <p><strong>Name:</strong> {{ user?.name }}</p>
+      <p><strong>Email:</strong> {{ user?.email }}</p>
+      <p><strong>Username:</strong> {{ user?.username }}</p>
+    </section>
+  </main>
+</div>
+
+<div class="section" *ngIf="!(this.keycloak?.authenticated)">
+  <header>
+    <h1>Bienvenido, por favor iniciar sesión</h1>
+  </header>
+</div>
