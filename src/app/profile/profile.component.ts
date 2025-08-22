@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { User } from '../models/user.model';
-import Keycloak from 'keycloak-js';
+import { KeycloakService } from '../keycloak.service';
 
 @Component({
   selector: 'app-profile',
@@ -10,26 +10,17 @@ import Keycloak from 'keycloak-js';
 })
 
 export class ProfileComponent implements OnInit{
-  public readonly keycloak = inject(Keycloak);
 
-  user: User | undefined;
+  user: User | any;
+
+  constructor(
+    public keyService: KeycloakService
+  ){}
 
   async ngOnInit() {
-    //console.log("before");
-    //console.log(this.user);
-    //if (this.keycloak?.authenticated){
-      const profile = await this.keycloak.loadUserProfile();
-      this.user = {
-        name: `${profile?.firstName} ${profile.lastName}`,
-        email: profile?.email,
-        username: profile?.username
-      };
-      console.log("after");
-      console.log(this.user);
-    //}
-    //else{
-    //  console.log("No entra al If")
-    //}
+
+    this.user = await this.keyService.getProfile();
   }
+
 
 }

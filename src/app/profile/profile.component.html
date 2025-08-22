@@ -1,4 +1,4 @@
-<div class="section" *ngIf="(this.keycloak?.authenticated)">
+<div class="section" *ngIf="(this.keyService.auth())">
   <header>
     <h1>Welcome, {{ user?.name }}</h1>
   </header>
@@ -13,7 +13,7 @@
   </main>
 </div>
 
-<div class="section" *ngIf="!(this.keycloak?.authenticated)">
+<div class="section" *ngIf="!(this.keyService.auth())">
   <header>
     <h1>Bienvenido, por favor iniciar sesión</h1>
   </header>

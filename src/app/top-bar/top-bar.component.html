@@ -1,17 +1,13 @@
 <div>
-  <a routerLink="/cart" class="button fancy-button"><em class="material-icons">shopping_cart</em>Checkout</a>
-</div>
-
-<div>
   <button class="button fancy-button" 
-  *ngIf="!(authenticated)"
+  *ngIf="!(keyService.auth())"
   (click)="login()">
     Log in</button>
 </div>
 
 <div>
   <button class="button fancy-button" 
-  *ngIf="(authenticated)"
+  *ngIf="(keyService.auth())"
   (click)="logout()">
     Log out</button>
 </div>
