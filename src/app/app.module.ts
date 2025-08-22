@@ -30,7 +30,7 @@ import { ProfileComponent } from './profile/profile.component';
         clientId: 'BlockchainMFA-front'
       },
       initOptions: {
-        checkLoginIframe: false,
+        checkLoginIframe: true,
       }
     }),
   ],
