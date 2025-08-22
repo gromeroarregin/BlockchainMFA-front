@@ -31,6 +31,7 @@ import { ProfileComponent } from './profile/profile.component';
       },
       initOptions: {
         checkLoginIframe: true,
+		onLoad: "check-sso",
       }
     }),
   ],
