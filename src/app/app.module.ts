@@ -4,10 +4,21 @@ import { AppRoutingModule } from './app-routing.module';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 
-import { provideKeycloak } from 'keycloak-angular';
+import { provideKeycloak, 
+         createInterceptorCondition, 
+         withAutoRefreshToken,
+         IncludeBearerTokenCondition,
+         AutoRefreshTokenService,
+         UserActivityService,
+         INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, 
+ } from 'keycloak-angular';
 
 import { TopBarComponent } from './top-bar/top-bar.component';
 import { ProfileComponent } from './profile/profile.component';
+
+const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
+  urlPattern: /^(http:\/\/localhost:4200)(\/.*)?$/i
+});
 
 
 @NgModule({
@@ -30,9 +41,24 @@ import { ProfileComponent } from './profile/profile.component';
         clientId: 'BlockchainMFA-front'
       },
       initOptions: {
-        checkLoginIframe: true,
+        silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
 		    onLoad: "check-sso",
-      }
+        redirectUri: window.location.origin + '/',
+      },
+      features: [
+        withAutoRefreshToken({
+          onInactivityTimeout: 'logout',
+          sessionTimeout: 1000
+        })
+      ],
+      providers: [
+        AutoRefreshTokenService,
+        UserActivityService,
+        {
+          provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+          useValue: [localhostCondition]
+        }
+      ]
     }),
   ],
   bootstrap: [AppComponent]
