@@ -1,6 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { User } from '../models/user.model';
-import { KeycloakService } from '../keycloak.service';
+import { KeyService } from '../key.service';
 
 @Component({
   selector: 'app-profile',
@@ -10,16 +9,24 @@ import { KeycloakService } from '../keycloak.service';
 })
 
 export class ProfileComponent implements OnInit{
-
-  user: User | any;
+  logged: any;
+  user: any;
 
   constructor(
-    public keyService: KeycloakService
+    public keycloakService: KeyService
   ){}
 
-  async ngOnInit() {
-
-    this.user = await this.keyService.getProfile();
+  ngOnInit() {
+	  this.readProfile().then(data => {this.user = data; console.log(this.user);});
+	  this.readLogged().then(data2 => {this.logged = data2; console.log(this.logged);})
+  }
+  
+  async readProfile(){
+	  return this.keycloakService.getProfile();
+  }
+  
+  async readLogged(){
+	  return this.keycloakService.auth();
   }
 
 

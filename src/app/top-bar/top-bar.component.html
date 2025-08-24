@@ -1,13 +1,11 @@
 <div>
   <button class="button fancy-button" 
-  *ngIf="!(keyService.auth())"
+  *ngIf="!(logged)"
   (click)="login()">
     Log in</button>
-</div>
 
-<div>
   <button class="button fancy-button" 
-  *ngIf="(keyService.auth())"
+  *ngIf="(logged)"
   (click)="logout()">
     Log out</button>
 </div>

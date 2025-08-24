@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { KeycloakService } from '../keycloak.service';
+import { Component, OnInit } from '@angular/core';
+import { KeyService } from '../key.service';
 
 @Component({
   selector: 'app-top-bar',
@@ -7,18 +7,27 @@ import { KeycloakService } from '../keycloak.service';
   styleUrls: ['./top-bar.component.css'],
   standalone: false
 })
-export class TopBarComponent{
+export class TopBarComponent implements OnInit{
+
+  logged: any;
 
   constructor(
-    public keyService: KeycloakService
+    public keycloakService: KeyService
   ){}
+  
+  ngOnInit() {
+	  this.readLogged().then(data2 => {this.logged = data2})
+  }
 
   login() {
-    this.keyService.login();
+    this.keycloakService.login();
   }
 
   logout() {
-    this.keyService.logout();
+    this.keycloakService.logout();
   }
   
+  async readLogged(){
+	  return this.keycloakService.auth();
+  }
 }
