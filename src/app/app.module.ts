@@ -8,6 +8,8 @@ import { KeycloakService, KeycloakAngularModule } from 'keycloak-angular';
 import { TopBarComponent } from './top-bar/top-bar.component';
 import { ProfileComponent } from './profile/profile.component';
 
+//TODO: Create guards so users can't manually access authorized URLs
+
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
     keycloak.init({

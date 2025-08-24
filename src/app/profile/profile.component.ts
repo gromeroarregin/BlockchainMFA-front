@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { KeyService } from '../key.service';
+import { HttpParams } from '@angular/common/http';
 
 @Component({
   selector: 'app-profile',
@@ -9,15 +10,18 @@ import { KeyService } from '../key.service';
 })
 
 export class ProfileComponent implements OnInit{
+
+  verifServer = 'http://localhost:4201/';
   logged: any;
   user: any;
+  verif_URL: any;
 
   constructor(
     public keycloakService: KeyService
   ){}
 
   ngOnInit() {
-	  this.readProfile().then(data => {this.user = data; console.log(this.user);});
+	  this.readProfile().then(data => {this.user = data; this.buildURL(this.user.username);});
 	  this.readLogged().then(data2 => {this.logged = data2; console.log(this.logged);})
   }
   
@@ -27,6 +31,12 @@ export class ProfileComponent implements OnInit{
   
   async readLogged(){
 	  return this.keycloakService.auth();
+  }
+
+  buildURL(username:any){
+    let params = new HttpParams();
+    params = params.set('user', username);
+    this.verif_URL = this.verifServer + params;
   }
 
 
