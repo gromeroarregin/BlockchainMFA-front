@@ -39,8 +39,7 @@ export class KeyService {
   }
 
   async getProfile() {
-    console.log("reading profile")
-	this.islogged = await this.keycloak.isLoggedIn();
+	  this.islogged = await this.keycloak.isLoggedIn();
     if (this.islogged){
       this.user = await this.keycloak.loadUserProfile();
     }

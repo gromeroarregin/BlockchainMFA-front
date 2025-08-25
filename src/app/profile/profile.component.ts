@@ -11,9 +11,9 @@ import { HttpParams } from '@angular/common/http';
 
 export class ProfileComponent implements OnInit{
 
-  verifServer = 'http://localhost:4201/';
+  verifServer = 'http://localhost:4201/?';
   logged: any;
-  user: any;
+  user: any = null;
   verif_URL: any;
 
   constructor(
@@ -21,8 +21,14 @@ export class ProfileComponent implements OnInit{
   ){}
 
   ngOnInit() {
-	  this.readProfile().then(data => {this.user = data; this.buildURL(this.user.username);});
-	  this.readLogged().then(data2 => {this.logged = data2; console.log(this.logged);})
+    let initial: {username: string, firstName: string, email: string} = {
+      username: 'loading',
+      firstName: 'loading',
+      email: 'loading',
+    };
+    this.user = initial;
+	  this.readProfile().then(data => {this.user = data; this.buildURL(this.readUser('username'));});
+	  this.readLogged().then(data2 => {this.logged = data2;})
   }
   
   async readProfile(){
@@ -37,6 +43,15 @@ export class ProfileComponent implements OnInit{
     let params = new HttpParams();
     params = params.set('user', username);
     this.verif_URL = this.verifServer + params;
+  }
+  
+  readUser(param:any){
+    if (this.user == null){
+      return '';
+	  }
+	  else{
+		  return this.user[param]; 
+	  }
   }
 
 

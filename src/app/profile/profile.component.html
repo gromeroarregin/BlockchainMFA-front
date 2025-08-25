@@ -1,13 +1,13 @@
 <div class="section" *ngIf="(this.logged)">
   <header>
-    <h1>Welcome, {{ this.user.username }}</h1>
+    <h1>Welcome, {{ readUser('username') }}</h1>
   </header>
 
   <main>
     <section class="profile-card">
       <h2>Profile Details</h2>
-      <p><strong>Name:</strong> {{ user.firstName }}</p>
-      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Name:</strong> {{ readUser('firstName') }}</p>
+      <p><strong>Email:</strong> {{ readUser('email') }}</p>
       <p>Redirect URL: <a>{{ verif_URL }}</a></p>
     </section>
   </main>
