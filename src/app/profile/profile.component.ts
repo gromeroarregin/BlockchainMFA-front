@@ -54,5 +54,15 @@ export class ProfileComponent implements OnInit{
 	  }
   }
 
+  generateAlias(){
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    const len = characters.length;
+    for (let i = 0; i < 20; i++){
+      result += characters.charAt(Math.floor(Math.random() * len));
+    }
+    return result;
+  }
+
 
 }
