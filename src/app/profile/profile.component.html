@@ -8,7 +8,9 @@
       <h2>Profile Details</h2>
       <p><strong>Name:</strong> {{ readUser('firstName') }}</p>
       <p><strong>Email:</strong> {{ readUser('email') }}</p>
-      <p>Redirect URL: <a>{{ verif_URL }}</a></p>
+      <p>Redirect URL: {{ verif_URL }}</p>
+      <p>Alias generado: {{ currentAlias }}</p>
+      <button class="button fancy-button" (click)="verify()">Verificar</button>
     </section>
   </main>
 </div>
@@ -17,7 +19,4 @@
   <header>
     <h1>Bienvenido, por favor iniciar sesión</h1>
   </header>
-  <p>Alias generado: {{ generateAlias() }}</p>
-  <p>Alias generado 2: {{ generateAlias() }}</p>
-  <p>Alias generado 3: {{ generateAlias() }}</p>
 </div>

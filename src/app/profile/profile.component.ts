@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { KeyService } from '../key.service';
+import { ExpressService } from '../express.service';
 import { HttpParams } from '@angular/common/http';
 
 @Component({
@@ -11,13 +12,15 @@ import { HttpParams } from '@angular/common/http';
 
 export class ProfileComponent implements OnInit{
 
-  verifServer = 'http://localhost:4201/?';
+  verifServer = 'http://localhost:4201/';
   logged: any;
   user: any = null;
   verif_URL: any;
+  currentAlias = '';
 
   constructor(
-    public keycloakService: KeyService
+    public keycloakService: KeyService,
+    private express: ExpressService
   ){}
 
   ngOnInit() {
@@ -27,8 +30,8 @@ export class ProfileComponent implements OnInit{
       email: 'loading',
     };
     this.user = initial;
-	  this.readProfile().then(data => {this.user = data; this.buildURL(this.readUser('username'));});
-	  this.readLogged().then(data2 => {this.logged = data2;})
+    this.readLogged().then(data2 => {this.logged = data2;})
+	  this.readProfile().then(data => {this.user = data; this.currentAlias = this.generateAlias(); this.buildURL(this.currentAlias);});
   }
   
   async readProfile(){
@@ -39,10 +42,10 @@ export class ProfileComponent implements OnInit{
 	  return this.keycloakService.auth();
   }
 
-  buildURL(username:any){
+  buildURL(alias:any){
     let params = new HttpParams();
-    params = params.set('user', username);
-    this.verif_URL = this.verifServer + params;
+    params = params.set('alias', alias);
+    this.verif_URL = this.verifServer + "?" + params;
   }
   
   readUser(param:any){
@@ -54,7 +57,7 @@ export class ProfileComponent implements OnInit{
 	  }
   }
 
-  generateAlias(){
+  private generateAlias(){
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     let result = '';
     const len = characters.length;
@@ -62,6 +65,42 @@ export class ProfileComponent implements OnInit{
       result += characters.charAt(Math.floor(Math.random() * len));
     }
     return result;
+  }
+
+  verify(){
+    if (this.logged){
+      this.createLogin();
+      window.open(this.verif_URL, "_blank");
+    }
+  }
+
+  //Express functions
+
+  createLogin(){
+    if (this.logged){
+      this.express.postLogin(this.currentAlias, this.readUser("username"));
+    }
+    else{
+      console.log("Error POST, No hay un usuario logueado");
+    }
+  }
+
+  getLogin(){
+    if (this.logged){
+      this.express.getStatus(this.currentAlias);
+    }
+    else{
+      console.log("Error GET, no hay usuario logueado");
+    }
+  }
+
+  deleteLogin(){
+    if (this.logged){
+      this.express.deleteLogin(this.currentAlias);
+    }
+    else{
+      console.log("Error DELETE, no hay usuario logueado");
+    }
   }
 
 

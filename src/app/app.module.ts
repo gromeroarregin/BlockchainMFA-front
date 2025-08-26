@@ -2,6 +2,7 @@ import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
+import { HttpClientModule } from '@angular/common/http';
 
 import { KeycloakService, KeycloakAngularModule } from 'keycloak-angular';
 
@@ -35,6 +36,7 @@ function initializeKeycloak(keycloak: KeycloakService) {
   ],
   imports: [
     KeycloakAngularModule,
+    HttpClientModule,
     BrowserModule,
     RouterModule.forRoot([
       { path: '', component: ProfileComponent},
