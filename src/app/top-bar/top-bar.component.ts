@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { KeyService } from '../key.service';
+import { ExpressService } from '../express.service';
 
 @Component({
   selector: 'app-top-bar',
@@ -12,7 +13,8 @@ export class TopBarComponent implements OnInit{
   logged: any;
 
   constructor(
-    public keycloakService: KeyService
+    public keycloakService: KeyService,
+    private express: ExpressService
   ){}
   
   ngOnInit() {
@@ -25,9 +27,19 @@ export class TopBarComponent implements OnInit{
 
   logout() {
     this.keycloakService.logout();
+    this.deleteLogin();
   }
   
   async readLogged(){
 	  return this.keycloakService.auth();
+  }
+
+  deleteLogin(){
+    if (this.logged){
+      this.express.deleteLogin(this.keycloakService.getAlias());
+    }
+    else{
+      console.log("Error DELETE, no hay usuario logueado");
+    }
   }
 }

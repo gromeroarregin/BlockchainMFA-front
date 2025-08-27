@@ -24,7 +24,8 @@ export class ExpressService {
     });
   }
 
-  postLogin(loginAlias:string, publicKey:string){
+  postLogin(loginAlias:string, publicKey:string): boolean{
+    let result = false;
     this.login.alias = loginAlias;
     this.login.main = publicKey;
     this.http.post<any>(this.SERVER + this.LOGIN_ENDPOINT, this.login, this.headers)
@@ -36,6 +37,7 @@ export class ExpressService {
         console.log('Error en POST', error);
         return false;
       });
+    return false;
   }
 
   getStatus(alias:string){

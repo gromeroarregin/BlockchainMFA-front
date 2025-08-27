@@ -10,7 +10,7 @@
       <p><strong>Email:</strong> {{ readUser('email') }}</p>
       <p>Redirect URL: {{ verif_URL }}</p>
       <p>Alias generado: {{ currentAlias }}</p>
-      <button class="button fancy-button" (click)="verify()">Verificar</button>
+      <button [disabled]="disableButtonVerif" class="button fancy-button" (click)="verify()">Verificar</button>
     </section>
   </main>
 </div>

@@ -11,11 +11,12 @@ export class KeyService {
   public islogged = false;
   public user: KeycloakProfile | null = null;
   public initial = false;
+  public currentAlias = '';
   
 
   constructor() {
     this.keycloak = inject(KeycloakService);
-	this.init();
+	  this.init();
   }
 
   async init() {
@@ -44,6 +45,21 @@ export class KeyService {
       this.user = await this.keycloak.loadUserProfile();
     }
     return this.user;
+  }
+
+  generateAlias(){
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    const len = characters.length;
+    for (let i = 0; i < 20; i++){
+      result += characters.charAt(Math.floor(Math.random() * len));
+    }
+    this.currentAlias = result;
+    return result;
+  }
+
+  getAlias(){
+    return this.currentAlias;
   }
 
 } 
