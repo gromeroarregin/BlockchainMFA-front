@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment as env } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -7,9 +8,9 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 
 export class ExpressService {
-  SERVER = "http://localhost:3000";
-  LOGIN_ENDPOINT = "/login";
-  KEY_ENDPOINT = "/key";
+  SERVER = env.express_SERVER;
+  LOGIN_ENDPOINT = env.express_LOGIN_ENDPOINT;
+  KEY_ENDPOINT = env.express_KEY_ENDPOINT;
 
   login = {
     alias: '',

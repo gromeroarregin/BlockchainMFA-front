@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
+import { environment as env } from '../environments/environment';
 
 import { KeycloakService, KeycloakAngularModule } from 'keycloak-angular';
 
@@ -15,9 +16,9 @@ function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
     keycloak.init({
       config: {
-        url: 'https://one-keycloak-main.onrender.com',
-        realm: 'Guille',
-        clientId: 'BlockchainMFA-front'
+        url: env.key_URL,
+        realm: env.key_realm,
+        clientId: env.key_clientId
       },
       initOptions: {
         //onLoad: 'check-sso',

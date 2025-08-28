@@ -3,6 +3,7 @@ import { KeyService } from '../key.service';
 import { ExpressService } from '../express.service';
 import { HttpParams } from '@angular/common/http';
 import { Subscription, interval } from 'rxjs';
+import { environment as env } from '../../environments/environment';
 
 @Component({
   selector: 'app-profile',
@@ -13,7 +14,7 @@ import { Subscription, interval } from 'rxjs';
 
 export class ProfileComponent implements OnInit, OnDestroy{
 
-  verifServer = 'http://localhost:4201/';
+  verifServer = env.verif_URL;
   logged: any;
   user: any = null;
   verif_URL: any;
