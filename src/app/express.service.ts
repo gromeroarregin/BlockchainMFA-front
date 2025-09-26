@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpResponse, HttpHeaders, HttpEventType } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpEventType } from '@angular/common/http';
 import { environment as env } from '../environments/environment';
 
 @Injectable({
@@ -36,7 +36,7 @@ export class ExpressService {
   async postLogin(loginAlias:string, publicKey:string): Promise<number>{
     this.login.alias = loginAlias;
     this.login.main = publicKey;
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       this.http.post<any>(this.SERVER + this.LOGIN_ENDPOINT, this.login, this.httpOptions)
         .subscribe(res => {
           let status = 0;
@@ -47,35 +47,34 @@ export class ExpressService {
             }
             status = res.status;
           }
-          return status;
+          resolve(status);
         },
         error => {
           console.error('Error en POST', error);
-          return 0;
+          reject(0);
         });
       });
   }
 
   async getStatus(alias:string): Promise<string>{
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       this.http.get<any>(this.SERVER + this.LOGIN_ENDPOINT + "/" + alias, this.httpOptions)
         .subscribe(res => {
           let login = '';
-          console.log("GET login enviado ", res);
           if (res.type === HttpEventType.Response){
             login = res.body['login_status'];
           }
-          return login;
+          resolve(login);
         },
         error => {
           console.log("Error en GET login ", error);
-          return '';
+          reject('');
         });
       });
   }
 
   deleteLogin(alias:string): Promise<boolean>{
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       this.http.delete<any>(this.SERVER + this.LOGIN_ENDPOINT + "/" + alias, this.httpOptions)
         .subscribe(res => {
           let done = false;
@@ -85,11 +84,11 @@ export class ExpressService {
             if (res.status == 200)
               done = true;
           }
-          return done;
+          resolve(done);
         },
         error => {
           console.log("Error en DELETE", error);
-          return false;
+          reject(false);
         });
       });
   }

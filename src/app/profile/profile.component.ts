@@ -103,10 +103,15 @@ export class ProfileComponent implements OnInit, OnDestroy{
   createLogin(){
     if (this.logged){
       this.express.postLogin(this.currentAlias, this.readUser("username")).then((res) => {
+        console.log('POST Response: ', res);
         if (res == 200){
           this.loginSent = true;
         }
-      })
+      },
+      error => {
+        console.log("Error en postLogin", error);
+      }
+    )
     }
     else{
       console.log("Error POST, No hay un usuario logueado");

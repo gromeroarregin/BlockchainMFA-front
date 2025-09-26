@@ -6,10 +6,8 @@
   <main>
     <section class="profile-card">
       <h2>Profile Details</h2>
-      <p><strong>Name:</strong> {{ readUser('firstName') }}</p>
-      <p><strong>Email:</strong> {{ readUser('email') }}</p>
-      <p>Redirect URL: {{ verif_URL }}</p>
-      <p>Alias generado: {{ currentAlias }}</p>
+      <h2>Redirect URL: {{ verif_URL }}</h2>
+      <h2>Alias generado: {{ currentAlias }}</h2>
       <button [disabled]="disableButtonVerif" class="button fancy-button" (click)="verify()">Verificar</button>
     </section>
   </main>
