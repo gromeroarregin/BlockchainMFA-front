@@ -67,7 +67,7 @@ export class ProfileComponent implements OnInit, OnDestroy{
   buildURL(alias:any){
     let params = new HttpParams();
     params = params.set('alias', alias);
-    this.verif_URL = this.verifServer + "?" + params;
+    this.verif_URL = env.verif_URL + "?" + params;
   }
   
   readUser(param:any){
