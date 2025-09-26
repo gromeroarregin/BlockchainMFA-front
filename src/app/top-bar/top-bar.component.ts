@@ -36,7 +36,12 @@ export class TopBarComponent implements OnInit{
 
   deleteLogin(){
     if (this.logged){
-      this.express.deleteLogin(this.keycloakService.getAlias());
+      this.express.deleteLogin(this.keycloakService.getAlias()).then((res) => {
+        if (res)
+          console.log("Login Attempt deleted");
+        else
+          console.log("Error Deleting Attempt");
+      });
     }
     else{
       console.log("Error DELETE, no hay usuario logueado");

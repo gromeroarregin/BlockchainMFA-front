@@ -4,6 +4,7 @@ import { ExpressService } from '../express.service';
 import { HttpParams } from '@angular/common/http';
 import { Subscription, interval } from 'rxjs';
 import { environment as env } from '../../environments/environment';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-profile',
@@ -14,7 +15,7 @@ import { environment as env } from '../../environments/environment';
 
 export class ProfileComponent implements OnInit, OnDestroy{
 
-  verifServer = env.verif_URL;
+  verifServer = env.express_SERVER;
   logged: any;
   user: any = null;
   verif_URL: any;
@@ -23,7 +24,7 @@ export class ProfileComponent implements OnInit, OnDestroy{
   loginSent = false;
   disableButtonVerif = false;
 
-  constructor(public keycloakService: KeyService, private express: ExpressService){
+  constructor(public keycloakService: KeyService, private express: ExpressService, private router: Router){
     this.subscription = new Subscription;
   }
 
@@ -42,7 +43,11 @@ export class ProfileComponent implements OnInit, OnDestroy{
         this.subscription.unsubscribe();
       } 
     })
-	  this.readProfile().then(data => {this.user = data; this.currentAlias = this.keycloakService.generateAlias(); this.buildURL(this.currentAlias);});
+	  this.readProfile().then(data => {
+      this.user = data; 
+      this.currentAlias = this.keycloakService.generateAlias(); 
+      this.buildURL(this.currentAlias);
+    });
   }
 
   ngOnDestroy(): void {
@@ -97,8 +102,11 @@ export class ProfileComponent implements OnInit, OnDestroy{
 
   createLogin(){
     if (this.logged){
-      this.express.postLogin(this.currentAlias, this.readUser("username"));
-      this.loginSent = true;
+      this.express.postLogin(this.currentAlias, this.readUser("username")).then((res) => {
+        if (res == 200){
+          this.loginSent = true;
+        }
+      })
     }
     else{
       console.log("Error POST, No hay un usuario logueado");
@@ -107,7 +115,29 @@ export class ProfileComponent implements OnInit, OnDestroy{
 
   getLogin(){
     if (this.logged){
-      this.express.getStatus(this.currentAlias);
+      this.express.getStatus(this.currentAlias).then((res) => {
+        switch (res){
+          case 'WAIT':
+            console.log('Waiting for MFA');
+          break;
+
+          case 'VERIFYING':
+            console.log('Verification in process');
+          break;
+
+          case 'EXPIRED':{
+            console.log('Attempt Expired');
+            this.router.navigate(['/expired']);
+          }
+          break;
+
+          case 'OK':{                               //Considerar Session Cookie
+            console.log('Access Granted');
+            this.router.navigate(['/success']);
+          }
+          break;
+        }
+      })
     }
     else{
       console.log("Error GET, no hay usuario logueado");
