@@ -9,6 +9,8 @@ import { KeycloakService, KeycloakAngularModule } from 'keycloak-angular';
 
 import { TopBarComponent } from './top-bar/top-bar.component';
 import { ProfileComponent } from './profile/profile.component';
+import { SuccessComponent } from './success/success.component';
+import { ExpiredComponent } from './expired/expired.component';
 
 //TODO: Create guards so users can't manually access authorized URLs
 
@@ -34,6 +36,8 @@ function initializeKeycloak(keycloak: KeycloakService) {
     AppComponent,
     TopBarComponent,
     ProfileComponent,
+    SuccessComponent,
+    ExpiredComponent,
   ],
   imports: [
     KeycloakAngularModule,
@@ -41,6 +45,8 @@ function initializeKeycloak(keycloak: KeycloakService) {
     BrowserModule,
     RouterModule.forRoot([
       { path: '', component: ProfileComponent},
+      { path: 'success', component: SuccessComponent},
+      { path: 'expired', component: ExpiredComponent},
     ])
   ],
   providers: [{
