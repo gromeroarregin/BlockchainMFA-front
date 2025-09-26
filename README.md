@@ -4,10 +4,10 @@ Aplicación principal para el proyecto MFA por blockchain
 
 ## Installation
 
-Utilizar NPM, PNPM, Yarn u otro gestor para instalar desde el directorio raiz
+Utilizar NPM, PNPM, Yarn u otro gestor para instalar desde el directorio raiz (El proyecto está hecho en NPM, otros necesitan import)
 
 ```bash
-PNPM install
+npm install
 ```
 
 Crear las variables de entorno para Angular
@@ -20,15 +20,15 @@ ng generate environments
 Definir las siguientes variables de entorno de angular
 
 ```bash
-key_URL: 'https://one-keycloak-main.onrender.com',
-key_realm: 'Guille',
-key_clientId: 'BlockchainMFA-front',
+key_URL: '',
+key_realm: '',
+key_clientId: '',
 
-express_SERVER: "http://localhost:3000",
-express_LOGIN_ENDPOINT: "/login",
-express_KEY_ENDPOINT: "/key",
+express_SERVER: "",
+express_LOGIN_ENDPOINT: "",
+express_KEY_ENDPOINT: "",
 
-verif_URL: 'http://localhost:4201/',
+verif_URL: '',
 ```
 
 
