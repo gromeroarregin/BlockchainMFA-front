@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { KeyService } from '../key.service';
 import { ExpressService } from '../express.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-top-bar',
@@ -14,7 +15,8 @@ export class TopBarComponent implements OnInit{
 
   constructor(
     public keycloakService: KeyService,
-    private express: ExpressService
+    private express: ExpressService,
+    private router: Router,
   ){}
   
   ngOnInit() {
@@ -28,6 +30,7 @@ export class TopBarComponent implements OnInit{
   logout() {
     this.keycloakService.logout();
     this.deleteLogin();
+    this.router.navigate(['/']);
   }
   
   async readLogged(){

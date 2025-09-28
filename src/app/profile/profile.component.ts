@@ -79,6 +79,24 @@ export class ProfileComponent implements OnInit, OnDestroy{
 	  }
   }
 
+  readAttribute(param:any){
+    if (this.user == null){
+      return '';
+	  }
+	  else{
+      try{
+        let attrib = this.user.attributes;
+        if (Object.keys(attrib).length != 0){
+          return this.user.attributes[param][0]; 
+        }
+        else
+          return 'No address found';
+      } catch (error){
+        return 'Loading';
+      }
+	  }
+  }
+
 
   verify(){                                  //Usar getLogin() para verificar colisiones de alias
     this.disableButtonVerif = true;
