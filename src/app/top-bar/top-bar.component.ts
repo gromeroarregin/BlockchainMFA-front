@@ -20,7 +20,11 @@ export class TopBarComponent implements OnInit{
   ){}
   
   ngOnInit() {
-	  this.readLogged().then(data2 => {this.logged = data2})
+	  this.readLogged().then(data2 => {
+      this.logged = data2;
+      if (!this.logged)
+        this.router.navigate(['/']);
+    })
   }
 
   login() {
@@ -30,7 +34,6 @@ export class TopBarComponent implements OnInit{
   logout() {
     this.keycloakService.logout();
     this.deleteLogin();
-    this.router.navigate(['/']);
   }
   
   async readLogged(){

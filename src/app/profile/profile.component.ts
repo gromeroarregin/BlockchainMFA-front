@@ -23,6 +23,7 @@ export class ProfileComponent implements OnInit, OnDestroy{
   private subscription: Subscription;
   loginSent = false;
   disableButtonVerif = false;
+  attribAdress: any;
 
   constructor(public keycloakService: KeyService, private express: ExpressService, private router: Router){
     this.subscription = new Subscription;
@@ -36,6 +37,7 @@ export class ProfileComponent implements OnInit, OnDestroy{
       email: 'loading',
     };
     this.user = initial;
+    this.attribAdress = 'loading';
     //Obtener datos desde Keycloak
     this.readLogged().then(data2 => {
       this.logged = data2;
@@ -47,6 +49,7 @@ export class ProfileComponent implements OnInit, OnDestroy{
       this.user = data; 
       this.currentAlias = this.keycloakService.generateAlias(); 
       this.buildURL(this.currentAlias);
+      this.attribAdress = this.readAttribute('address');
     });
   }
 
@@ -89,8 +92,9 @@ export class ProfileComponent implements OnInit, OnDestroy{
         if (Object.keys(attrib).length != 0){
           return this.user.attributes[param][0]; 
         }
-        else
-          return 'No address found';
+        else{
+          return 'No address';
+        }
       } catch (error){
         return 'Loading';
       }
@@ -120,7 +124,8 @@ export class ProfileComponent implements OnInit, OnDestroy{
 
   createLogin(){
     if (this.logged){
-      this.express.postLogin(this.currentAlias, this.readUser("username")).then((res) => {
+      //this.express.postLogin(this.currentAlias, this.readUser("username")).then((res) => {       Utiliza username con minusculas
+      this.express.postLogin(this.currentAlias, this.attribAdress).then((res) => {
         console.log('POST Response: ', res);
         if (res == 200){
           this.loginSent = true;

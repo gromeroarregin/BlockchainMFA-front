@@ -6,7 +6,7 @@
   <main>
     <section class="profile-card">
       <h2>Profile Details</h2>
-      <h2>Blockchain Address: {{ readAttribute('address') }}</h2>
+      <h2>Blockchain Address: {{ attribAdress }}</h2>
       <h2>Redirect URL: {{ verif_URL }}</h2>
       <h2>Alias generado: {{ currentAlias }}</h2>
       <button [disabled]="disableButtonVerif" class="button fancy-button" (click)="verify()">Verificar</button>
